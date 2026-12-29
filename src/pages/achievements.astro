@@ -1,0 +1,37 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+import { achievements, profile } from "../lib/content";
+import { local } from "../lib/urls";
+const groups = [...new Set(achievements.map((a) => a.group))];
+---
+
+<Site title={"Achievements — " + profile.name}>
+  <article class="detail">
+    <a class="back" href={local()}>
+      <Icon name="back" size={17} /> Home
+    </a>
+    <h1>Achievements</h1>
+    {groups.map((group) => (
+      <section>
+        <h2>{group}</h2>
+        {achievements
+          .filter((a) => a.group === group)
+          .map((item) => (
+            <article class="compact-entry">
+              <h3>{item.title}</h3>
+              <p>
+                {item.result}
+                {item.date && " · " + item.date}
+              </p>
+              {item.url && (
+                <a class="inline-link" href={item.url}>
+                  View source <Icon name="external" size={14} />
+                </a>
+              )}
+            </article>
+          ))}
+      </section>
+    ))}
+  </article>
+</Site>

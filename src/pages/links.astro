@@ -1,0 +1,22 @@
+---
+import Site from "../layouts/Site.astro";
+import { profile } from "../lib/content";
+import { local } from "../lib/urls";
+---
+
+<Site title={"Links — " + profile.name}>
+  <section class="detail">
+    <a class="back" href={local()}>
+      Home
+    </a>
+    <h1>Links</h1>
+    <div class="project-links">
+      <a href={profile.github}>GitHub</a>
+      <a href={profile.linkedin}>LinkedIn</a>
+      <a href={"mailto:" + profile.email}>Email</a>
+      <a download href={local(profile.resume)}>
+        Download résumé
+      </a>
+    </div>
+  </section>
+</Site>

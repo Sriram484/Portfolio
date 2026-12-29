@@ -1,0 +1,28 @@
+---
+import Traffic from "./Traffic.astro";
+import Credential from "./Credential.astro";
+import { local } from "../lib/urls";
+import type { Project } from "../lib/content";
+interface Props {
+  project: Project;
+  id: string;
+  interactive?: boolean;
+}
+const { project, id, interactive = false } = Astro.props;
+---
+
+{!interactive && project.image ? (
+  <img src={local(project.image)} alt={project.alt || project.title} loading="lazy" />
+) : project.visual === "traffic" ? (
+  <Traffic {id} {interactive} />
+) : project.visual === "credential" ? (
+  <Credential />
+) : project.image ? (
+  <img
+    src={local(project.image)}
+    alt={project.alt || project.title}
+    loading="lazy"
+  />
+) : (
+  <div class="type-art">{project.title}</div>
+)}

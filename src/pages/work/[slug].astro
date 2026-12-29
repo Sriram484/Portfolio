@@ -1,0 +1,45 @@
+---
+import Site from "../../layouts/Site.astro";
+import Visual from "../../components/Visual.astro";
+import Icon from "../../components/Icon.astro";
+import { projects, profile } from "../../lib/content";
+import { local } from "../../lib/urls";
+export function getStaticPaths() {
+  return projects
+    .filter((p) => p.hasStudy)
+    .map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = project;
+---
+
+<Site
+  title={project.title + " — " + profile.name}
+  description={project.description}
+>
+  <article class="detail">
+    <a class="back" href={local("#work")}>
+      <Icon name="back" size={17} /> All projects
+    </a>
+    <h1>{project.headline ?? project.title}</h1>
+    <p class="lead">{project.description}</p>
+    <div class="tags">
+      {project.tags.map((t) => (
+        <span>{t}</span>
+      ))}
+    </div>
+    {(project.visual || project.image) && <figure class="detail-visual">
+      <Visual {project} id="case" interactive />
+      {project.image && project.alt && <figcaption>{project.alt}</figcaption>}
+    </figure>}
+    <Content />
+    <div class="project-links">
+      {project.links.map((l) => (
+        <a href={l.url}>
+          {l.label}
+          <Icon name="external" size={15} />
+        </a>
+      ))}
+    </div>
+  </article>
+</Site>

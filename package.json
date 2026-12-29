@@ -1,41 +1,17 @@
 {
-  "name": "portfolio",
-  "description": "A portfolio website template that helps you showcase your work, projects and skills as a software developer or freelancer.",
-  "homepage": "http://hashirshoaeb.com",
-  "version": "0.2.0",
-  "license": "MIT",
+  "name": "sriram-portfolio",
   "private": true,
-  "author": {
-    "name": "Hashir Shoaib",
-    "email": "hashirshoaeb@gmail.com",
-    "url": "https://github.com/hashirshoaeb"
-  },
+  "type": "module",
   "scripts": {
-    "prebuild": "node scripts/favicons.js",
-    "build": "next build",
-    "dev": "next dev",
-    "start": "next start",
-    "export": "next export",
-    "predeploy": "npm run build && npm run export && touch ./out/.nojekyll",
-    "deploy": "npm run custom-domain && node scripts/pages.js hashirshoaeb master",
-    "custom-domain": "node scripts/cname.js hashirshoaeb.com www.hashirshoaeb.com",
-    "lint": "next lint"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.2.0",
-    "@fortawesome/free-brands-svg-icons": "^6.2.0",
-    "@fortawesome/free-solid-svg-icons": "^6.2.0",
-    "@fortawesome/react-fontawesome": "^0.2.0",
-    "bootstrap": "^5.2.1",
-    "next": "12.3.0",
-    "react": "18.2.0",
-    "react-dom": "18.2.0"
-  },
-  "devDependencies": {
-    "eslint": "8.23.1",
-    "eslint-config-next": "12.3.0",
-    "favicons": "^6.2.2",
-    "gh-pages": "^4.0.0",
-    "sass": "^1.54.9"
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "astro": "^7.5.4",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   }
 }

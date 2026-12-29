@@ -1,0 +1,76 @@
+---
+import "@fontsource-variable/instrument-sans";
+import "@fontsource/ibm-plex-mono/400.css";
+import "../styles/site.css";
+import { profile, projects, experience } from "../lib/content";
+import { local } from "../lib/urls";
+import Icon from "../components/Icon.astro";
+const {
+  title = profile.name + " — Software Engineer",
+  description = profile.intro,
+} = Astro.props;
+const initials = profile.name
+  .split(/\s+/)
+  .map((n) => n[0])
+  .slice(0, 2)
+  .join("");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={local("mark.svg")} type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="wrap nav-wrap">
+        <a class="brand" href={local()} aria-label={profile.name + " portfolio home"}>
+          <span class="mark" aria-hidden="true">
+            {initials}
+          </span>
+          <span>{profile.name}</span>
+        </a>
+        <nav aria-label="Main navigation">
+          {experience.length > 0 && (
+            <a href={local("#experience")}>Experience</a>
+          )}
+          {projects.length > 0 && <a href={local("#work")}>Projects</a>}
+          <a href={local("#contact")}>Contact</a>
+        </nav>
+        <a class="nav-resume" download href={local(profile.resume)}>
+          Résumé <Icon name="download" size={15} />
+        </a>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer id="contact">
+      <div class="wrap footer-inner">
+        <div>
+          <h2>Get in touch</h2>
+          <a class="email" href={"mailto:" + profile.email}>
+            {profile.email}
+          </a>
+        </div>
+        <div class="foot-links">
+          <a href={profile.github}>
+            GitHub <Icon name="external" size={15} />
+          </a>
+          <a href={profile.linkedin}>
+            LinkedIn <Icon name="external" size={15} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+---
+import Site from "../layouts/Site.astro";
+import Icon from "../components/Icon.astro";
+import {
+  profile,
+  projects,
+  experience,
+  achievements,
+  certifications,
+} from "../lib/content";
+import { local } from "../lib/urls";
+const [givenName, ...familyName] = profile.name.split(" ");
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+---
+<Site>
+  <section class="profile-intro" aria-label="Introduction">
+    <div class="intro-type">
+      <p class="author-line">{profile.role}</p>
+      <h1>{givenName} <span>{familyName.join(" ")}</span></h1>
+      <p class="intro-copy">{profile.intro}</p>
+      <a class="intro-contact" href="#contact">Get in touch <Icon name="arrow" size={16}/></a>
+    </div>
+    {profile.portrait && <img class="intro-portrait" src={local(profile.portrait)} alt={profile.name} fetchpriority="high" />}
+    <p class="intro-place"><Icon name="pin" size={14}/>{profile.location}</p>
+  </section>
+  {experience.length > 0 && (
+    <section class="section split" id="experience">
+      <h2>Experience</h2>
+      <div>
+        {experience.map((item) => (
+          <article class="entry">
+            <p class="row-meta">{item.dates}</p>
+            <h3>{item.company}</h3>
+            <strong>{item.role}</strong>
+            <p>{item.details}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+  {projects.length > 0 && (
+    <section id="work" class="section work-index">
+      <div class="section-title"><h2>Projects</h2><a class="subtle-link" href={profile.github}>GitHub <Icon name="external" size={15}/></a></div>
+      {[{ title: "Featured projects", items: featured }, { title: "More projects", items: others }].map(group => group.items.length > 0 && (
+        <div class="project-group">
+          <h3>{group.title}</h3>
+          <div>
+            {group.items.map(p => (
+              <article class="index-entry">
+                <div>
+                  <h4>{p.hasStudy ? <a href={local("work/" + p.slug + "/")}>{p.headline ?? p.title}</a> : p.title}</h4>
+                  <p>{p.description}</p>
+                </div>
+                <div class="project-links">
+                  
+                  {p.links.map(link => <a href={link.url}>{link.label} <Icon name="external" size={14}/></a>)}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  )}
+  {achievements.length > 0 && (
+    <section class="section split">
+      <div>
+        <h2>Achievements</h2>
+        <a class="inline-link" href={local("achievements/")}>
+          View all achievements <Icon name="arrow" size={16} />
+        </a>
+      </div>
+      <div>
+        {achievements
+          .filter((a) => a.featured)
+          .map((a) => (
+            <article class="compact-entry">
+              <h3>{a.title}</h3>
+              <p>{a.result}</p>
+            </article>
+          ))}
+      </div>
+    </section>
+  )}
+  <section class="section split">
+    <h2>Education</h2>
+    <article class="entry">
+      <h3>{profile.education.degree}</h3>
+      <p class="row-meta">{profile.education.period}</p>
+      <p>{profile.education.institution}</p>
+      <strong>{profile.education.result}</strong>
+    </article>
+  </section>
+  {certifications.length > 0 && (
+    <section class="section split">
+      <h2>Certifications</h2>
+      <div>
+        {certifications.map((c) => (
+          <article class="compact-entry">
+            <h3>{c.title}</h3>
+            <p>
+              {[
+                c.issuer,
+                c.status === "earned" ? "Earned" : "In progress",
+                c.date,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+            {c.url && <a href={c.url}>View credential</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+</Site>
