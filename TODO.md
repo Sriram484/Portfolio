@@ -39,3 +39,9 @@ Build and verification complete. Publishing requires pushing to the configured r
 - [x] Replace the journal layout and verify the responsive portfolio and project pages.
 
 - [x] Replace the homepage wireframe with the original portfolio portrait and make the photo configurable.
+
+## Design comparison
+
+- [x] Push the portrait portfolio to GitHub.
+- [x] Build six standalone design previews and test their controls at phone, tablet, and desktop widths.
+- [ ] Choose the design for the homepage.

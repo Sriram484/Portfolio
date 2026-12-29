@@ -1,0 +1,9 @@
+---
+import {designs} from '../../lib/designs';
+import DesignCover from '../../components/DesignCover.astro';
+import {local} from '../../lib/urls';
+import '../../styles/designs.css';
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Portfolio design studies</title></head>
+<body class="gallery"><main><a class="gallery-back" href={local()}>← Current portfolio</a><header><h1>Design studies</h1><p>Open a concept to try its motion and read the portfolio at full size.</p></header>
+<div class="gallery-grid">{designs.map(design=><a class="sample" href={local('designs/'+design.slug+'/')}><DesignCover {design} miniature/><h2>{design.name} <span aria-hidden="true">↗</span></h2><p>{design.note}</p></a>)}</div></main></body></html>

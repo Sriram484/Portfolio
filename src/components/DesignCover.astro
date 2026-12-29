@@ -1,0 +1,38 @@
+---
+import type { Design } from '../lib/designs';
+import {profile} from '../lib/content';
+import {local} from '../lib/urls';
+interface Props { design:Design; miniature?:boolean }
+const {design,miniature=false}=Astro.props;
+const [first,...last]=profile.name.split(' ');
+const picture=profile.portrait && local(profile.portrait);
+const Title=miniature?'div':'h1';
+---
+<div class={'cover-frame '+design.slug}>
+  <section class="cover" aria-label={design.name+' concept'} data-design={design.slug}>
+    <div class="cover-top"><span>{profile.role}</span><span>{profile.location}</span></div>
+    <div class="cover-body">
+      <div class="cover-copy">
+        <Title class="cover-name"><span>{first}</span><span>{last.join(' ')}</span></Title>
+        <p>{profile.intro}</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        {design.slug==='relief' && <div class="mount"><i></i><i></i>{picture && <img src={picture} alt=""/>}</div>}
+        {design.slug==='press' && <div class="print">{picture && <img src={picture} alt=""/>}<b></b></div>}
+        {design.slug==='cinema' && <div class="film">{[0,1,2].map(n=><div class={'frame f'+n}>{picture && <img src={picture} alt=""/>}</div>)}</div>}
+        {design.slug==='orbit' && <div class="atlas"><div class="rings">{[0,1,2,3].map(n=><i style={'--n:'+n}></i>)}</div>{picture && <img src={picture} alt=""/>}</div>}
+        {design.slug==='fold' && <div class="panels">{[0,1,2].map(n=><i style={{'--slice':(50*n)+'%',backgroundImage:picture?'url("'+picture+'")':undefined}}></i>)}</div>}
+        {design.slug==='signal' && <div class="screen">{picture && <img src={picture} alt=""/>}<i></i></div>}
+      </div>
+    </div>
+    {!miniature && <div class="cover-bottom">
+      <a href="#experience">Explore experience ↓</a>
+      {design.slug==='relief' && <button type="button" data-relief>Tilt portrait</button>}
+      {design.slug==='press' && <button type="button" data-ink>Shift ink</button>}
+      {design.slug==='cinema' && <label>Framing <input type="range" min="0" max="2" value="1" data-framing/></label>}
+      {design.slug==='orbit' && <button type="button" data-orbit>Rotate atlas</button>}
+      {design.slug==='fold' && <button type="button" data-fold aria-pressed="false">Open cover</button>}
+      {design.slug==='signal' && <label>Scan position <input type="range" min="0" max="100" value="50" data-scan/></label>}
+    </div>}
+  </section>
+</div>

@@ -1,0 +1,30 @@
+---
+import {designs} from '../../lib/designs';
+import {profile,experience,projects} from '../../lib/content';
+import DesignCover from '../../components/DesignCover.astro';
+import {local} from '../../lib/urls';
+import '../../styles/designs.css';
+export function getStaticPaths(){return designs.map((design,i)=>({params:{slug:design.slug},props:{design,next:designs[(i+1)%designs.length]}}))}
+const {design,next}=Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{design.name} — {profile.name}</title></head>
+<body class={'study '+design.slug}><nav class="switcher" aria-label="Design comparison"><a href={local('designs/')}>← All designs</a><strong>{design.name}</strong><a href={local('designs/'+next.slug+'/')}>Next design →</a></nav>
+<main><DesignCover {design}/><div class="record"><section id="experience"><h2>Experience</h2>{experience.map(job=><article><small>{job.dates}</small><h3>{job.company}</h3><strong>{job.role}</strong><p>{job.details}</p></article>)}</section>
+<section><h2>Projects</h2>{projects.map(p=><article><h3>{p.hasStudy?<a href={local('work/'+p.slug+'/')}>{p.title}</a>:p.title}</h3><p>{p.description}</p><div class="sources">{p.links.map(l=><a href={l.url}>{l.label} ↗</a>)}</div></article>)}</section>
+<footer><a href={local(profile.resume)} download>Download résumé</a><a href={'mailto:'+profile.email}>Email Sriram</a><a href={local('designs/')}>Compare designs</a></footer></div></main>
+<script>
+const cover = document.querySelector<HTMLElement>('[data-design]')!;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+function tilt(x:number,y:number){cover.style.setProperty('--rx',y+'deg');cover.style.setProperty('--ry',x+'deg')}
+if(cover.dataset.design==='relief'){
+  cover.addEventListener('pointermove',e=>{if(reduced.matches || e.pointerType==='touch')return;const r=cover.getBoundingClientRect();tilt(((e.clientX-r.left)/r.width-.5)*24,((e.clientY-r.top)/r.height-.5)*-16)});
+  cover.addEventListener('pointerleave',()=>tilt(-8,4));
+  let direction=1;cover.querySelector('[data-relief]')?.addEventListener('click',()=>{tilt(direction*18,8);direction*=-1});
+}
+cover.querySelector('[data-ink]')?.addEventListener('click',()=>cover.classList.toggle('shifted'));
+let angle=0;cover.querySelector('[data-orbit]')?.addEventListener('click',()=>cover.style.setProperty('--turn',(angle+=45)+'deg'));
+const fold=cover.querySelector<HTMLButtonElement>('[data-fold]');
+fold?.addEventListener('click',()=>{const open=cover.classList.toggle('open');fold.setAttribute('aria-pressed',String(open));fold.textContent=open?'Fold cover':'Open cover'});
+cover.querySelector<HTMLInputElement>('[data-framing]')?.addEventListener('input',e=>cover.style.setProperty('--frame',String(Number((e.target as HTMLInputElement).value)-1)));
+cover.querySelector<HTMLInputElement>('[data-scan]')?.addEventListener('input',e=>cover.style.setProperty('--scan',(e.target as HTMLInputElement).value+'%'));
+</script></body></html>
